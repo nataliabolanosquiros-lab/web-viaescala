@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Via-Escala | Consultoría Estratégica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        :root{--navy:#1D3E5C;--navy-dark:#0F2535;--amber:#E8A838;--amber-dark:#C8881A;--off:#F8F7F4;--gray:#64748B;--light:#E2E8F0;}
+        html{scroll-behavior:smooth;}
+        body{font-family:'Inter',sans-serif;color:#1a1a1a;background:#fff;line-height:1.6;}
+        
+        /* Navegación - Solo Texto */
+        nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(15,37,53,0.97);backdrop-filter:blur(12px);padding:0 6%;height:68px;display:flex;align-items:center;justify-content:space-between;}
+        .logo-text-nav{color:#fff;font-weight:700;font-size:18px;letter-spacing:0.08em;text-transform:uppercase;}
+        .logo-text-nav span{color:var(--amber);}
+        
+        .nav-links{display:flex;gap:28px;list-style:none;}
+        .nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:color 0.25s;font-weight:400;}
+        .nav-links a:hover{color:var(--amber);}
+        .nav-cta{background:var(--amber);color:var(--navy-dark);padding:9px 22px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;border:none;cursor:pointer;}
+
+        /* Hero - Sin foto de fondo */
+        #inicio{min-height:100vh;display:flex;align-items:center;background:var(--navy-dark);position:relative;overflow:hidden;padding-top:68px;}
+        .hero-accent-left{position:absolute;left:0;top:0;width:5px;height:100%;background:var(--amber);}
+        .hero-inner{position:relative;z-index:2;padding:0 6%;max-width:700px;}
+        .hero-tag{display:inline-flex;align-items:center;gap:10px;background:rgba(232,168,56,0.15);border:1px solid rgba(232,168,56,0.35);color:var(--amber);padding:7px 16px;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:500;margin-bottom:32px;}
+        h1.hero-title{font-family:'Playfair Display',serif;font-size:clamp(40px,5vw,68px);font-weight:400;line-height:1.1;color:#fff;margin-bottom:12px;}
+        h1.hero-title em{font-style:italic;color:var(--amber);}
+        .hero-desc{font-size:16px;color:rgba(255,255,255,0.7);line-height:1.75;margin-bottom:44px;max-width:520px;}
+        .btn-amber{background:var(--amber);color:var(--navy-dark);padding:14px 32px;border:none;cursor:pointer;font-weight:600;text-transform:uppercase;font-size:13px;transition: 0.3s;}
+        .btn-amber:hover{background:var(--amber-dark); color:#fff;}
+
+        /* Secciones Generales */
+        section{padding:90px 6%;}
+        .section-tag{display:inline-flex;align-items:center;gap:8px;color:var(--amber);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;margin-bottom:16px;}
+        .section-tag::before{content:'';width:28px;height:2px;background:var(--amber);}
+        h2.section-title{font-family:'Playfair Display',serif;font-size:clamp(30px,3.5vw,46px);font-weight:400;color:var(--navy-dark);line-height:1.15;margin-bottom:16px;}
+
+        /* Servicios */
+        #servicios{background:var(--off);}
+        .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+        .service-card{background:#fff;border-top:3px solid var(--amber);padding:32px 28px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);}
+        .service-num{width:40px;height:40px;background:var(--navy-dark);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;margin-bottom:20px;}
+
+        /* Precios */
+        #precios{background:var(--navy-dark);color:#fff;}
+        .price-table-wrap{overflow-x:auto;}
+        table.price-table{width:100%;border-collapse:collapse;min-width:600px;}
+        table.price-table th{background:var(--amber);color:var(--navy-dark);padding:14px;text-align:left;font-size:13px; text-transform: uppercase;}
+        table.price-table td{padding:14px;border-bottom:1px solid rgba(255,255,255,0.06);font-size:14px;color:rgba(255,255,255,0.7);}
+        table.price-table td:first-child{color:#fff;font-weight:500;}
+
+        /* Sobre Nosotros - Foto aquí */
+        .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+        .about-photo-container{position:relative; width: 100%;}
+        .about-img{
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+            box-shadow: 20px 20px 0px var(--amber); /* Efecto decorativo */
+        }
+
+        /* Contacto */
+        #contacto{background:var(--off);}
+        .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+        .contact-form{background:#fff;padding:40px;border-top:3px solid var(--amber); box-shadow: 0 10px 30px rgba(0,0,0,0.05);}
+        input, textarea{width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; font-family: inherit;}
+
+        /* Footer */
+        footer{background:var(--navy-dark);border-top:3px solid var(--amber);padding:40px 6%;text-align:center;color:rgba(255,255,255,0.4);font-size:12px;}
+        .logo-text-footer{color:#fff;font-weight:700;font-size:24px;letter-spacing:0.08em;margin-bottom:15px;display:block;text-transform:uppercase;}
+        .logo-text-footer span{color:var(--amber);}
+
+        @media (max-width: 768px) {
+            .nav-links{display:none;}
+            .about-grid, .contact-grid{grid-template-columns:1fr; gap:40px;}
+            .hero-inner{text-align:center;}
+            .about-img{box-shadow: 10px 10px 0px var(--amber);}
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+  <span class="logo-text-nav">VIA-<span>ESCALA</span></span>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#sobre-nosotros">Sobre nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Agendar</button>
+</nav>
+
+<section id="inicio">
+  <div class="hero-accent-left"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">Consultoría estratégica para PYMEs</div>
+    <h1 class="hero-title">Transformando el caos del crecimiento en <em>escalamiento consciente</em></h1>
+    <p class="hero-desc">Acompañamos a pequeñas y medianas empresas a ordenar sus procesos, fortalecer su liderazgo y crecer de forma sostenible.</p>
+    <button class="btn-amber" onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})">Ver servicios</button>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="section-tag">Lo que hacemos</div>
+  <h2 class="section-title">Nuestros servicios</h2>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-num">1</div><h3>Diagnóstico Inicial</h3><p>Identifica los obstáculos que frenan tu crecimiento actual.</p></div>
+    <div class="service-card"><div class="service-num">2</div><h3>Etapas de intervención</h3><p>Módulos de Organización, Estrategia y Escalamiento sostenible.</p></div>
+    <div class="service-card"><div class="service-num">3</div><h3>Acompañamiento</h3><p>Seguimiento continuo para asegurar que los cambios perduren.</p></div>
+  </div>
+</section>
+
+<section id="precios">
+  <h2 class="section-title" style="color:#fff;">Inversión para crecer</h2>
+  <div class="price-table-wrap">
+    <table class="price-table">
+      <thead><tr><th>Servicio</th><th>Micro (≤10)</th><th>Pequeña (11–30)</th><th>Mediana (>30)</th></tr></thead>
+      <tbody>
+        <tr><td>Diagnóstico Inicial</td><td>₡180,000</td><td>₡200,000</td><td>₡240,000</td></tr>
+        <tr><td>Módulos de Mejora</td><td>₡420,000</td><td>₡480,000</td><td>₡550,000</td></tr>
+        <tr><td>Acompañamiento mensual</td><td>₡120,000</td><td>₡150,000</td><td>₡200,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="sobre-nosotros">
+  <div class="about-grid">
+    <div class="about-photo-container">
+      <img src="1756946702769.jpg" alt="Natalia Bolaños - Via Escala" class="about-img">
+    </div>
+    <div>
+      <div class="section-tag">Sobre nosotros</div>
+      <h2 class="section-title">Natalia Bolaños Quirós</h2>
+      <p style="color:var(--amber); font-weight:600; margin-bottom:15px; text-transform:uppercase;">Ingeniera industrial · Coach Certificada</p>
+      <p style="color:var(--gray); font-size:16px;">Con más de 10 años de experiencia, ayudo a las PYMEs a alcanzar su siguiente nivel mediante procesos claros y liderazgo estratégico.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="section-tag">Contacto</div>
+  <h2 class="section-title">¿Todo listo para crecer?</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p><strong>Email:</strong> natalia.bolanos.quiros@gmail.com</p>
+      <p><strong>Teléfono:</strong> +506 8810 2886</p>
+      <p><strong>Ubicación:</strong> Costa Rica</p>
+    </div>
+    <div class="contact-form">
+      <form>
+        <input type="text" placeholder="Nombre completo">
+        <input type="email" placeholder="Correo electrónico">
+        <textarea placeholder="¿Cómo podemos ayudarte?"></textarea>
+        <button type="submit" class="btn-amber" style="width:100%;">Enviar mensaje</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="logo-text-footer">VIA-<span>ESCALA</span></span>
+  <p>© 2025 Via-Escala · Todos los derechos reservados</p>
+</footer>
+
+</body>
+</html>
